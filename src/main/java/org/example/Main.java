@@ -9,22 +9,35 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Informe a idade do nadador: ");
-        int idade = scanner.nextInt();
+        System.out.print("Informe a quantidade de litros: ");
+        double litros = scanner.nextDouble();
 
-        if (idade >= 5 && idade <= 7) {
-            System.out.println("Categoria: infantil A");
-        } else if (idade >= 8 && idade <= 10) {
-            System.out.println("Categoria: infantil B");
-        } else if (idade >= 11 && idade <= 13) {
-            System.out.println("Categoria: juvenil A");
-        } else if (idade >= 14 && idade <= 17) {
-            System.out.println("Categoria: juvenil B");
-        } else if (idade >= 18) {
-            System.out.println("Categoria: adulto");
+        System.out.print("Informe o tipo de combustivel (A para Alcool, G para Gasolina): ");
+        char tipo = scanner.next().toUpperCase().charAt(0);
+
+        double precoAlcool = 4.50;
+        double precoGasolina = 6.00;
+        double valorTotal = 0;
+
+        if (tipo == 'A') {
+            if (litros <= 20) {
+                valorTotal = litros * (precoAlcool - (precoAlcool * 0.03));
+            } else {
+                valorTotal = litros * (precoAlcool - (precoAlcool * 0.05));
+            }
+        } else if (tipo == 'G') {
+            if (litros <= 20) {
+                valorTotal = litros * (precoGasolina - (precoGasolina * 0.04));
+            } else {
+                valorTotal = litros * (precoGasolina - (precoGasolina * 0.06));
+            }
         } else {
-            System.out.println("Idade fora das categorias classificadas.");
+            System.out.println("Tipo de combustivel invalido.");
+            scanner.close();
+            return;
         }
+
+        System.out.printf("Valor a ser pago: R$ %.2f\n", valorTotal);
 
         scanner.close();
 
