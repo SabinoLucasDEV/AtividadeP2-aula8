@@ -7,13 +7,19 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        String[] nomes = {"Ana", "Bruno", "Alê", "Aline", "Clara"};
+        Scanner scanner = new Scanner(System.in);
 
-        for (String nome : nomes) {
-            if (nome.startsWith("A")) {
-                System.out.println(nome);
-            }
+        System.out.print("Digite uma palavra: ");
+        String palavra = scanner.nextLine();
+        String palavraInvertida = "";
+
+        for (int i = palavra.length() - 1; i >= 0; i--) {
+            palavraInvertida += palavra.charAt(i);
         }
+
+        System.out.println(palavraInvertida);
+
+        scanner.close();
 
     }
 }
