@@ -7,24 +7,13 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        int[] notas = {7, 8, 6, 10, 9};
-        double soma = 0;
+        String[] nomes = {"Ana", "Bruno", "Alê", "Aline", "Clara"};
 
-        for (int nota : notas) {
-            soma += nota;
-        }
-
-        double media = soma / notas.length;
-        int contagemAcimaMedia = 0;
-
-        for (int nota : notas) {
-            if (nota > media) {
-                contagemAcimaMedia++;
+        for (String nome : nomes) {
+            if (nome.startsWith("A")) {
+                System.out.println(nome);
             }
         }
-
-        System.out.println("Media: " + media);
-        System.out.println("Quantidade de notas acima da media: " + contagemAcimaMedia);
 
     }
 }
