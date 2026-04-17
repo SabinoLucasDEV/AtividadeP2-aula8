@@ -9,15 +9,12 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Digite uma palavra: ");
-        String palavra = scanner.nextLine();
-        String palavraInvertida = "";
+        System.out.print("Insira um numero para ver sua tabuada: ");
+        int numero = scanner.nextInt();
 
-        for (int i = palavra.length() - 1; i >= 0; i--) {
-            palavraInvertida += palavra.charAt(i);
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(numero + " x " + i + " = " + (numero * i));
         }
-
-        System.out.println(palavraInvertida);
 
         scanner.close();
 
